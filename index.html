@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangGraph : Orchestrer les Agents IA</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    background: #e2e2e2;
+    padding: 0.5rem 0;
+    text-align: center;
+}
+
+nav ul {
+    padding: 0;
+    list-style: none;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+}
+
+main {
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 960px;
+    background: #fff;
+}
+
+section {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+h2, h3 {
+    color: #333;
+}
+
+ul {
+    list-style: disc;
+    margin-left: 20px;
+}
+
+ol {
+    list-style: decimal;
+    margin-left: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: #fff;
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>LangGraph : Orchestrer les Agents IA</h1>
+        <p>Un cadre puissant pour des workflows d'agents intelligents</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#definition">Définition & Rôle</a></li>
+            <li><a href="#avantages">Avantages & Inconvénients</a></li>
+            <li><a href="#importance">Importance</a></li>
+            <li><a href="#projets">Cas d'Usage</a></li>
+            <li><a href="#creation">Comment Créer</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="definition">
+            <h2>1. Définition et Rôle</h2>
+            <h3>Définition</h3>
+            <p>LangGraph est une bibliothèque de l'écosystème LangChain conçue pour créer des workflows d'agents IA complexes et cycliques. Contrairement aux chaînes linéaires classiques, LangGraph permet de définir des graphes où les agents peuvent revenir sur leurs pas, corriger des erreurs et collaborer de manière itérative.</p>
+            <h3>Rôle</h3>
+            <p>Son rôle principal est d'orchestrer des agents LLM (Large Language Models) en gérant leur état, leur mémoire et leur coordination au sein d'une structure de graphe (nœuds et arêtes).</p>
+        </section>
+
+        <section id="avantages">
+            <h2>Avantages et Inconvénients</h2>
+            <h3>Avantages</h3>
+            <ul>
+                <li><strong>Gestion d'états complexes</strong> : Persistance automatique de la mémoire et de l'état du workflow.</li>
+                <li><strong>Cycles et Itérations</strong> : Support natif des boucles, essentiel pour les agents qui doivent s'auto-corriger.</li>
+                <li><strong>Contrôle fin</strong> : Permet de définir précisément le flux de données entre les agents (contrairement aux agents "boîte noire").</li>
+                <li><strong>Multi-agents</strong> : Facilite la collaboration entre plusieurs agents spécialisés.</li>
+                <li><strong>Human-in-the-loop</strong> : Possibilité d'intégrer une validation humaine à n'importe quelle étape du graphe.</li>
+            </ul>
+            <h3>Inconvénients</h3>
+            <ul>
+                <li><strong>Courbe d'apprentissage</strong> : Plus complexe à prendre en main que LangChain standard (nécessite de comprendre les concepts de graphes).</li>
+                <li><strong>Verbosité</strong> : Demande plus de code explicite pour définir les nœuds et les arêtes.</li>
+                <li><strong>Overhead</strong> : Peut être excessif pour des tâches simples et linéaires.</li>
+            </ul>
+        </section>
+
+        <section id="importance">
+            <h2>2. Importance</h2>
+            <p>LangGraph est crucial car il comble le fossé entre les prototypes simples et les agents IA de production. Il apporte la <strong>fiabilité</strong> et la <strong>prédictibilité</strong> nécessaires aux entreprises en permettant de structurer le raisonnement de l'IA tout en conservant sa flexibilité.</p>
+        </section>
+
+        <section id="projets">
+            <h2>3. Dans quel type de projet on peut utiliser LangGraph</h2>
+            <ul>
+                <li><strong>Chatbots sophistiqués</strong> : Capables de gérer des interruptions et des changements de contexte.</li>
+                <li><strong>Agents de recherche autonomes</strong> : Qui itèrent sur leurs recherches jusqu'à trouver la réponse complète.</li>
+                <li><strong>Systèmes de support client</strong> : Avec escalade automatique vers un humain.</li>
+                <li><strong>Automatisation de workflows métiers</strong> : Où plusieurs étapes de validation et de correction sont nécessaires.</li>
+                <li><strong>Analyse de données complexe</strong> : Où l'IA doit explorer plusieurs pistes avant de conclure.</li>
+            </ul>
+        </section>
+
+        <section id="creation">
+            <h2>4. Comment créer un agent avec LangGraph</h2>
+            <ol>
+                <li><strong>Définir l'État (State)</strong> : Créer une structure de données qui sera partagée entre tous les nœuds du graphe.</li>
+                <li><strong>Créer les Nœuds (Nodes)</strong> : Définir les fonctions ou agents qui effectueront le travail (ex: un nœud "chercheur", un nœud "rédacteur").</li>
+                <li><strong>Définir les Arêtes (Edges)</strong> : Tracer les chemins entre les nœuds.</li>
+                <li><strong>Ajouter des Arêtes Conditionnelles</strong> : Définir la logique de décision (ex: "si l'info est incomplète, retourner au nœud chercheur").</li>
+                <li><strong>Compiler le Graphe</strong> : Transformer la définition en un exécutable.</li>
+                <li><strong>Exécuter et Itérer</strong> : Lancer le graphe avec une entrée initiale et laisser les agents collaborer.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Manus AI - Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
